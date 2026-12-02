@@ -1,0 +1,746 @@
+/* ============================================================
+   Elevate enhancements — interactions, focus, animation prep
+   ============================================================ */
+
+/* GSAP FOUC guard — only direct animate targets, not layout hooks */
+html:not(.js-elev-ready) [data-elev-animate="heading"],
+html:not(.js-elev-ready) [data-elev-animate="hero"] {
+  opacity: 0;
+}
+
+html.js-elev-reduced-motion [data-elev-animate] {
+  opacity: 1 !important;
+  transform: none !important;
+  will-change: auto;
+}
+
+/* GSAP reveal animations must not create transient page scrollbars.
+   Use clip where supported so animated children are contained without
+   creating a nested scroll container. */
+.elev-rsp-home,
+.elev-rsp-split-row,
+[data-elev-animate="split"] {
+  overflow-x: clip;
+}
+
+@supports not (overflow: clip) {
+  .elev-rsp-home,
+  .elev-rsp-split-row,
+  [data-elev-animate="split"] {
+    overflow-x: hidden;
+  }
+}
+
+/* Global focus */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--elev-focus-ring);
+}
+
+.btn:focus-visible,
+.nav-link:focus-visible,
+.dropdown-item:focus-visible {
+  box-shadow: var(--elev-focus-ring-offset);
+}
+
+/* Buttons & CTAs */
+.custom-btn,
+.custom-outline-btn,
+.cta-btn,
+.green-btn,
+.green-outline-btn,
+.nav-btn,
+.enp-primary-btn,
+.enp-cta-btn,
+.elev-np-primary-btn,
+.grantnp-primary-btn,
+.grantnp-outline-btn,
+.consult-btn,
+.volpg-btn,
+.crmnp-btn,
+.brdnp-btn,
+.dnrpg-donor-btn,
+.spk-btn,
+.en-btn,
+.cl-btn,
+.brdnp-primary-btn,
+.brdnp-outline-btn,
+.grantnp-primary-btn,
+.grantnp-outline-btn,
+.dnrpg-donor-primary-btn,
+.dnrpg-donor-outline-btn,
+.volpg-primary-btn,
+.crmnp-primary-btn {
+  transition:
+    transform var(--elev-duration-fast) var(--elev-ease-out),
+    box-shadow var(--elev-duration-fast) var(--elev-ease-out),
+    background-color var(--elev-duration-fast) var(--elev-ease-out),
+    color var(--elev-duration-fast) var(--elev-ease-out),
+    border-color var(--elev-duration-fast) var(--elev-ease-out);
+}
+
+.custom-btn:hover,
+.cta-btn:hover,
+.green-btn:hover,
+.nav-btn:hover,
+.enp-primary-btn:hover,
+.enp-cta-btn:hover,
+.elev-np-primary-btn:hover,
+.grantnp-primary-btn:hover,
+.consult-btn:hover,
+.volpg-btn:hover,
+.crmnp-btn:hover,
+.brdnp-btn:hover,
+.dnrpg-donor-btn:hover,
+.spk-btn:hover,
+.en-btn:hover,
+.cl-btn:hover,
+.brdnp-primary-btn:hover,
+.grantnp-primary-btn:hover,
+.dnrpg-donor-primary-btn:hover,
+.volpg-primary-btn:hover,
+.crmnp-primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--elev-shadow-hover);
+}
+
+.custom-outline-btn:hover,
+.green-outline-btn:hover,
+.grantnp-outline-btn:hover {
+  transform: translateY(-2px);
+}
+
+.custom-btn:active,
+.custom-outline-btn:active,
+.cta-btn:active,
+.green-btn:active,
+.green-outline-btn:active,
+.nav-btn:active,
+.enp-primary-btn:active,
+.enp-cta-btn:active,
+.elev-np-primary-btn:active,
+.grantnp-primary-btn:active,
+.consult-btn:active,
+.volpg-btn:active,
+.crmnp-btn:active,
+.brdnp-btn:active,
+.dnrpg-donor-btn:active,
+.spk-btn:active,
+.en-btn:active,
+.cl-btn:active,
+.brdnp-primary-btn:active,
+.grantnp-primary-btn:active,
+.dnrpg-donor-primary-btn:active,
+.volpg-primary-btn:active,
+.crmnp-primary-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Cards */
+.service-card:hover,
+.compact-card:hover,
+.large-card:hover,
+.stats-card:hover,
+.logo-card:hover,
+.enp-stats-card:hover,
+.volpg-feature-card:hover,
+.crmnp-feature-card:hover,
+.consult-feature-card:hover,
+.brdnp-service-card:hover,
+.grantnp-service-card:hover,
+.spk-feature-card:hover,
+.en-feature-card:hover,
+.cl-feature-card:hover,
+.elev-np-feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--elev-shadow-md);
+}
+
+/* Nav links */
+.elev-rsp-navbar .nav-link {
+  position: relative;
+  transition: color var(--elev-duration-fast) var(--elev-ease-out);
+}
+
+.elev-rsp-navbar .nav-link:not(.dropdown-toggle)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  width: 100%;
+  height: 2px;
+  background: var(--blue);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--elev-duration-med) var(--elev-ease-out);
+}
+
+.elev-rsp-navbar .nav-link:not(.dropdown-toggle):hover::after,
+.elev-rsp-navbar .nav-link:not(.dropdown-toggle).active::after {
+  transform: scaleX(1);
+}
+
+.elev-rsp-navbar .dropdown-item {
+  transition:
+    background-color var(--elev-duration-fast) var(--elev-ease-out),
+    color var(--elev-duration-fast) var(--elev-ease-out),
+    transform var(--elev-duration-fast) var(--elev-ease-out);
+}
+
+.elev-rsp-navbar .dropdown-item:hover {
+  transform: translateX(3px);
+}
+
+/* Icons in cards */
+.service-card i,
+.compact-card i,
+.large-card i,
+.help-item i,
+.volpg-feature-card i,
+.crmnp-feature-card i,
+.consult-feature-card i,
+.enp-value-item i {
+  display: inline-block;
+  transition: transform var(--elev-duration-med) var(--elev-ease-out);
+}
+
+.service-card:hover i,
+.compact-card:hover i,
+.large-card:hover i,
+.help-item:hover i,
+.volpg-feature-card:hover i,
+.crmnp-feature-card:hover i,
+.consult-feature-card:hover i,
+.enp-value-item:hover i {
+  transform: scale(1.06);
+}
+
+/* Hero / media images */
+.hero-image-wrap,
+.elev-rsp-hero-visual,
+.volpg-hero-visual,
+.enp-hero-img,
+.consult-hero-image-wrap,
+.crmnp-hero-visual {
+  overflow: hidden;
+}
+
+.hero-image-wrap img,
+.elev-rsp-hero-visual img,
+.volpg-hero-visual img,
+.enp-hero-img img,
+.consult-hero-image-wrap img {
+  transition: transform var(--elev-duration-med) var(--elev-ease-out);
+}
+
+.hero-image-wrap:hover img,
+.elev-rsp-hero-visual:hover img,
+.volpg-hero-visual:hover img,
+.enp-hero-img:hover img,
+.consult-hero-image-wrap:hover img {
+  transform: scale(1.02);
+}
+
+/* CTA sections */
+.final-cta,
+.consult-cta,
+.enp-cta-section,
+.volpg-cta-section,
+.crmnp-cta-section,
+.brdnp-cta-section,
+.grantnp-bottom-cta,
+.dnrpg-donor-cta-section,
+.spk-cta-section,
+.en-cta-section,
+.cl-cta-section,
+.elev-np-cta-section {
+  transition: box-shadow var(--elev-duration-med) var(--elev-ease-out);
+}
+
+.final-cta:hover,
+.consult-cta:hover,
+.enp-cta-section:hover,
+.volpg-cta-section:hover,
+.crmnp-cta-section:hover,
+.brdnp-cta-section:hover,
+.grantnp-bottom-cta:hover {
+  box-shadow: var(--elev-shadow-lg);
+}
+
+/* Forms — grant page */
+.grantnp-form input,
+.grantnp-form select,
+.grantnp-form textarea,
+.consult-form input,
+.consult-form textarea {
+  min-height: 44px;
+  border-radius: var(--elev-radius-sm);
+  transition:
+    border-color var(--elev-duration-fast) var(--elev-ease-out),
+    box-shadow var(--elev-duration-fast) var(--elev-ease-out);
+}
+
+.grantnp-form input:focus,
+.grantnp-form select:focus,
+.grantnp-form textarea:focus,
+.consult-form input:focus,
+.consult-form textarea:focus {
+  border-color: var(--blue);
+  box-shadow: var(--elev-focus-ring);
+  outline: none;
+}
+
+/* Breadcrumbs consistency */
+.dnrpg-donor-breadcrumbs {
+  margin-bottom: 1.25rem;
+}
+
+/* Section rhythm */
+.section-padding {
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
+.section-padding-sm {
+  padding-top: var(--elev-space-section-sm);
+  padding-bottom: var(--elev-space-section-sm);
+}
+
+/* Ultra-wide hero text cap */
+@media (min-width: 1400px) {
+  .elev-rsp-hero .hero-content p,
+  .elev-rsp-hero .enp-hero-section p,
+  .elev-rsp-hero .volpg-hero-text,
+  .elev-rsp-hero .crmnp-hero-content p,
+  .elev-rsp-hero .consult-hero-content p {
+    max-width: 520px;
+  }
+}
+
+/* Touch targets — mobile nav */
+@media (max-width: 1024px) {
+  .elev-rsp-navbar .elev-rsp-nav-menu .nav-link {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  .elev-rsp-navbar .elev-rsp-dropdown-menu .dropdown-item {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  .elev-rsp-navbar .elev-rsp-navbar-toggler {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .elev-rsp-home-hero-btns .btn,
+  .elev-rsp-hero .hero-actions .btn,
+  .elev-rsp-hero .volpg-hero-actions .btn,
+  .elev-rsp-hero .spk-hero-actions .btn {
+    width: 100%;
+  }
+}
+
+/* Flow sections — 992–1024px bridge */
+@media (min-width: 992px) and (max-width: 1024px) {
+  .consult-flow-scroll,
+  .volpg-flow-scroll,
+  .dnrpg-donor-flow-scroll,
+  .spk-process-scroll,
+  .crmnp-flow-scroll {
+    overflow-x: visible !important;
+    padding-bottom: 0;
+  }
+
+  .consult-flow-row,
+  .volpg-flow-row,
+  .dnrpg-donor-flow,
+  .spk-process-row,
+  .crmnp-flow-row {
+    min-width: 0 !important;
+    width: 100%;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 16px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  html:not(.js-elev-ready) [data-elev-animate="heading"],
+  html:not(.js-elev-ready) [data-elev-animate="hero"] {
+    opacity: 1;
+  }
+}
+
+/* Board recruitment carousel touch targets */
+.brdnp-testimonial-carousel .carousel-control-prev,
+.brdnp-testimonial-carousel .carousel-control-next {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* Donation page CTA section alias */
+.dnrpg-donor-bottom-section {
+  border-radius: var(--elev-radius-xl);
+}
+
+/* ============================================================
+   SEO / AEO / Accessibility components
+   ============================================================ */
+
+/* Skip link (a11y) — hidden off the top with position:fixed so it never
+   affects document width/height (prevents phantom scrollbars). */
+.elev-skip-link {
+  position: fixed;
+  top: -80px;
+  left: 12px;
+  z-index: 2000;
+  background: #0875e9;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 0 0 var(--elev-radius-sm) var(--elev-radius-sm);
+  font-weight: 600;
+  text-decoration: none;
+  transition: top var(--elev-duration-fast) var(--elev-ease-out);
+}
+.elev-skip-link:focus {
+  top: 0;
+}
+
+/* Ensure the consultation modal stacks above the sticky header
+   (header is z-index 1100 / 1110 on mobile; Bootstrap modal is 1055). */
+.modal {
+  z-index: 1200;
+}
+.modal-backdrop {
+  z-index: 1190;
+}
+
+/* Screen-reader-only utility */
+.elev-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Answer Engine block (key takeaways + FAQ) */
+.elev-answers {
+  padding: 56px 0;
+  background: #f6f9ff;
+}
+.elev-answers-title {
+  text-align: center;
+  font-weight: 800;
+  margin-bottom: 2rem;
+  color: #07183f;
+}
+.elev-takeaways {
+  max-width: 900px;
+  margin: 0 auto 2.5rem;
+  background: #fff;
+  border: 1px solid rgba(8, 117, 233, 0.14);
+  border-left: 4px solid #0875e9;
+  border-radius: var(--elev-radius-lg);
+  padding: 1.5rem 1.75rem;
+  box-shadow: var(--elev-shadow-sm);
+}
+.elev-takeaways-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0875e9;
+  margin-bottom: 0.85rem;
+}
+.elev-takeaways-list {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+.elev-takeaways-list li {
+  margin-bottom: 0.55rem;
+  line-height: 1.55;
+  color: #2a3550;
+}
+.elev-takeaways-list li:last-child {
+  margin-bottom: 0;
+}
+
+.elev-faq {
+  max-width: 900px;
+  margin: 0 auto;
+}
+.elev-faq-title {
+  text-align: center;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  color: #07183f;
+}
+.elev-faq-accordion .accordion-item {
+  border: 1px solid rgba(7, 24, 63, 0.08);
+  border-radius: var(--elev-radius-md) !important;
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+  box-shadow: var(--elev-shadow-sm);
+}
+.elev-faq-accordion .accordion-button {
+  font-weight: 700;
+  color: #07183f;
+}
+.elev-faq-accordion .accordion-button:not(.collapsed) {
+  background: rgba(8, 117, 233, 0.06);
+  color: #0875e9;
+  box-shadow: none;
+}
+.elev-faq-accordion .accordion-button:focus {
+  box-shadow: var(--elev-focus-ring);
+}
+.elev-faq-accordion .accordion-body {
+  color: #2a3550;
+  line-height: 1.6;
+}
+
+/* ============================================================
+   Site footer
+   ============================================================ */
+.elev-footer {
+  background: #07183f;
+  color: rgba(255, 255, 255, 0.78);
+  padding: 64px 0 28px;
+  margin-top: 0;
+}
+.elev-footer-top {
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.elev-footer-logo {
+  height: auto;
+  width: 120px;
+  margin-bottom: 1rem;
+  filter: brightness(0) invert(1);
+}
+.elev-footer-tagline {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  max-width: 340px;
+}
+.elev-footer-heading {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.elev-footer-links li {
+  margin-bottom: 0.6rem;
+}
+.elev-footer-links a,
+.elev-footer-legal a,
+.elev-footer-contact a {
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  transition: color var(--elev-duration-fast) var(--elev-ease-out);
+}
+.elev-footer-links a:hover,
+.elev-footer-links a:focus-visible,
+.elev-footer-legal a:hover,
+.elev-footer-legal a:focus-visible,
+.elev-footer-contact a:hover,
+.elev-footer-contact a:focus-visible {
+  color: #4da3ff;
+  text-decoration: underline;
+}
+.elev-footer-contact {
+  font-style: normal;
+  font-size: 0.95rem;
+}
+.elev-footer-contact p {
+  margin-bottom: 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.elev-footer-cta {
+  margin-top: 0.75rem;
+}
+.elev-footer-social {
+  display: flex;
+  gap: 0.65rem;
+  margin: 1.1rem 0 0;
+}
+.elev-footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 1.05rem;
+  transition: background var(--elev-duration-fast) var(--elev-ease-out),
+    transform var(--elev-duration-fast) var(--elev-ease-out);
+}
+.elev-footer-social a:hover,
+.elev-footer-social a:focus-visible {
+  background: #0875e9;
+  transform: translateY(-2px);
+}
+.elev-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.5rem;
+}
+.elev-footer-copy {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.elev-footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+/* ============================================================
+   Legal pages
+   ============================================================ */
+.elev-legal {
+  padding-bottom: 64px;
+}
+.elev-legal-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: #6b7689;
+  margin-bottom: 1.5rem;
+}
+.elev-legal-breadcrumb a {
+  color: #0875e9;
+  text-decoration: none;
+}
+.elev-legal-body {
+  max-width: 820px;
+}
+.elev-legal-body h1 {
+  font-weight: 800;
+  color: #07183f;
+}
+.elev-legal-body h2 {
+  font-weight: 800;
+  color: #07183f;
+  margin-top: 2rem;
+  font-size: 1.35rem;
+}
+.elev-legal-body p,
+.elev-legal-body li {
+  color: #2a3550;
+  line-height: 1.7;
+}
+.elev-legal-updated {
+  color: #6b7689;
+  font-size: 0.9rem;
+}
+
+/* ============================================================
+   Contact page
+   ============================================================ */
+.elev-contact-hero {
+  padding-bottom: 64px;
+}
+.elev-contact-intro {
+  color: #2a3550;
+  line-height: 1.7;
+  max-width: 520px;
+}
+.elev-contact-card {
+  height: 100%;
+  background: #fff;
+  border: 1px solid rgba(7, 24, 63, 0.08);
+  border-radius: var(--elev-radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--elev-shadow-sm);
+  transition: transform var(--elev-duration-med) var(--elev-ease-out),
+    box-shadow var(--elev-duration-med) var(--elev-ease-out);
+}
+.elev-contact-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--elev-shadow-hover);
+}
+.elev-contact-icon {
+    width: 48px;
+    height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--elev-radius-md);
+    background: rgb(8 117 233);
+    color: #ffffff;
+    font-size: 1.3rem;
+    margin-bottom: 0.9rem;
+}
+
+.elev-contact-icon-blue {
+    width: 48px;
+    height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--elev-radius-md);
+    background: #0cab49;
+    color: #ffffff;
+    font-size: 1.3rem;
+    margin-bottom: 0.9rem;
+}
+.elev-contact-card h2 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #07183f;
+  margin-bottom: 0.25rem;
+}
+.elev-contact-card p {
+  font-size: 0.85rem;
+  color: #6b7689;
+  margin-bottom: 0.5rem;
+}
+.elev-contact-card a {
+  color: #0875e9;
+  font-weight: 700;
+  text-decoration: none;
+  word-break: break-word;
+}
+.elev-contact-card a:hover,
+.elev-contact-card a:focus-visible {
+  text-decoration: underline;
+}
+.elev-contact-area {
+  color: #2a3550;
+  font-weight: 600;
+  font-size: 0.95rem;
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Non Profits Elevate",
+  "short_name": "Non Profits Elevate",
+  "description": "Systems, CRM, automation, and support that help nonprofits grow, engage, and create lasting impact.",
+  "lang": "en-US",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#0875e9",
+  "categories": ["business", "education", "productivity"],
+  "icons": [
+    {
+      "src": "/assets/images/non_profit_logos-01-01.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

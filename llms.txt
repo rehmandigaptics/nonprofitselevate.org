@@ -1,0 +1,34 @@
+# Non Profits Elevate
+
+> Non Profits Elevate equips nonprofit organizations with the systems, CRM, automation, training, and people they need to operate efficiently, grow sustainably, and create lasting community impact. The team has supported 250+ nonprofits, mobilized 1M+ volunteers, and managed 500+ programs with a 98% client satisfaction rate.
+
+Non Profits Elevate is a mission-driven services organization serving nonprofits, charities, community organizations, foundations, faith-based organizations, and educational and youth programs across the United States.
+
+## Core Services
+
+- [Consultation & Lead Opportunity Engine](https://nonprofitselevate.org/consultation.php): Capture inquiries, automate follow-ups, schedule consultations, and manage opportunities in one CRM.
+- [Volunteer Engine](https://nonprofitselevate.org/volunteer.php): Recruit, onboard, engage, and retain volunteers with scheduling, communication, and impact tracking.
+- [CRM & Automation Support](https://nonprofitselevate.org/crm-automations.php): Replace spreadsheets and manual tasks with automation for leads, volunteers, donors, events, and programs.
+- [Events & Program Engine](https://nonprofitselevate.org/events.php): Plan, promote, register, run, and measure events and programs.
+- [Courses & Learning Engine](https://nonprofitselevate.org/courses.php): Build, launch, and manage nonprofit courses, learners, and certificates.
+- [Speaking Engagements](https://nonprofitselevate.org/speaker.php): Find opportunities, build speaker profiles, pitch organizers, and prepare talks.
+- [Internship Management](https://nonprofitselevate.org/interns.php): Recruit, onboard, assign, mentor, and track interns.
+- [Board Member Recruitment Engine](https://nonprofitselevate.org/board-recruitment.php): Attract, screen, and onboard mission-aligned board members.
+- [Grant Readiness & Management Engine](https://nonprofitselevate.org/grant.php): Organize documents, track opportunities, manage deadlines and reporting.
+- [Donor & Fundraising Engine](https://nonprofitselevate.org/donation.php): Attract, steward, and retain donors with automation and analytics.
+
+## Company
+
+- [About Us](https://nonprofitselevate.org/about-us.php): Mission, vision, and values.
+- [Privacy Policy](https://nonprofitselevate.org/privacy-policy.php)
+- [Terms of Service](https://nonprofitselevate.org/terms-of-service.php)
+
+## Contact
+
+- Email: info@elevatesnp.org
+- Phone: (123) 456-7890
+- Area served: United States (nonprofits and communities nationwide)
+
+## Resources
+
+- [Sitemap](https://nonprofitselevate.org/sitemap.xml)
